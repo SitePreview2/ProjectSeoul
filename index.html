@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Project Seoul · Café coréen haut de gamme</title>
+  <!-- SEO -->
+  <meta name="description" content="Project Seoul : café moderne, élégant et authentique. Découvrez notre menu signature, matcha lattes, ade, bingsu et réservation en ligne.">
+  <meta name="keywords" content="café coréen, matcha, bingsu, dessert coréen, Seoul, Montréal, coffee shop">
+  <meta name="author" content="Project Seoul">
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Lightbox2 pour la galerie -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+  <style>
+    /* ===== RESET & VARIABLES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blanc-doux: #ffffff;
+      --creme: #faf7f2;
+      --gris-pale: #f0f0ec;
+      --taupe: #b7aa9d;
+      --corail: #f4a2a2;        /* touche douce, rappel coréen */
+      --corail-fonce: #d47d7d;
+      --gris-fonce: #3e3e3c;
+      --ombre-card: 0 18px 30px -12px rgba(0, 0, 0, 0.08);
+      --ombre-subtle: 0 6px 16px -8px rgba(0, 0, 0, 0.08);
+      --border-light: 1px solid rgba(0,0,0,0.03);
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--creme);
+      color: #1e1e1e;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2:after {
+      content: '';
+      display: block;
+      width: 64px;
+      height: 2px;
+      background: var(--corail);
+      margin: 0.5rem 0 0 0;
+      opacity: 0.6;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .container { padding: 4rem 2.5rem; }
+    }
+
+    /* animations au scroll */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* boutons */
+    .btn {
+      display: inline-block;
+      background: var(--corail);
+      color: white;
+      font-weight: 500;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 8px 18px -6px rgba(244, 162, 162, 0.4);
+      font-size: 1rem;
+    }
+    .btn:hover {
+      background: var(--corail-fonce);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(212, 125, 125, 0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--corail);
+      color: var(--corail);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: var(--corail);
+      color: white;
+    }
+
+    /* header */
+    .header-minimal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+    .header-minimal .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #3e3e3c;
+    }
+    .header-minimal .btn-reserve {
+      padding: 0.5rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.2) 100%), url('https://github.com/SitePreview2/Ressource/blob/main/44444444.png?raw=true') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+    }
+    .hero-overlay {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      padding: 2.5rem 2rem;
+      border-radius: 40px;
+      max-width: 620px;
+      margin: 2rem;
+      box-shadow: 0 30px 50px -20px rgba(0,0,0,0.3);
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 8vw, 4rem);
+      color: #2e2a24;
+    }
+    .hero-tagline {
+      font-size: 1.2rem;
+      font-weight: 300;
+      border-left: 3px solid var(--corail);
+      padding-left: 1rem;
+      margin: 1rem 0 2rem;
+      color: #4a4a46;
+    }
+    .hero-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .hero-details i {
+      color: var(--corail);
+      width: 24px;
+      margin-right: 0.4rem;
+    }
+
+    /* grilles */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    }
+
+    /* Menu (tables élégantes) */
+    .menu-category {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem 1.8rem;
+      box-shadow: var(--ombre-card);
+      transition: transform 0.2s;
+      border: var(--border-light);
+    }
+    .menu-category:hover {
+      transform: translateY(-4px);
+    }
+    .menu-category h3 {
+      font-size: 1.9rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--corail);
+      padding-bottom: 0.5rem;
+      display: inline-block;
+    }
+    .menu-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .menu-table td {
+      padding: 0.75rem 0.2rem;
+      border-bottom: 1px dashed #eee;
+    }
+    .menu-table td:last-child {
+      text-align: right;
+      font-weight: 500;
+      color: var(--corail-fonce);
+      white-space: nowrap;
+    }
+    .menu-sub {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #888;
+      font-style: italic;
+    }
+    .menu-grid-cats {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+    @media (min-width: 700px) {
+      .menu-grid-cats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1100px) {
+      .menu-grid-cats { grid-template-columns: repeat(3, 1fr); }
+    }
+    .badge-small {
+      background: var(--gris-pale);
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      margin-left: 0.4rem;
+    }
+
+    /* Galerie (carousel simple) */
+    .gallery {
+      display: flex;
+      overflow-x: auto;
+      gap: 1rem;
+      scroll-snap-type: x mandatory;
+      padding: 1rem 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .gallery-item {
+      flex: 0 0 85%;
+      scroll-snap-align: start;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: var(--ombre-subtle);
+    }
+    @media (min-width: 600px) {
+      .gallery-item { flex: 0 0 45%; }
+    }
+    @media (min-width: 900px) {
+      .gallery-item { flex: 0 0 30%; }
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .gallery-item a {
+      display: block;
+    }
+    .gallery-item img:hover {
+      transform: scale(1.02);
+    }
+
+    /* formulaires */
+    .form-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: var(--ombre-card);
+    }
+    .form-group { margin-bottom: 1.5rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 1px solid #e0dbd2;
+      border-radius: 48px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fefcf8;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--corail);
+      box-shadow: 0 0 0 3px rgba(244,162,162,0.2);
+    }
+    textarea { border-radius: 30px; resize: vertical; }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* avis */
+    .review-card {
+      background: white;
+      padding: 1.8rem;
+      border-radius: 32px;
+      box-shadow: var(--ombre-subtle);
+    }
+    .stars {
+      color: #f4b740;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    /* footer */
+    .footer {
+      background: #eae1d7;
+      color: #3f3c35;
+      border-radius: 48px 48px 0 0;
+      margin-top: 3rem;
+      padding: 3rem 2rem 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 2.5rem;
+    }
+    .footer a { color: #5f554b; text-decoration: none; }
+    .footer a:hover { color: var(--corail-fonce); }
+    .social i { font-size: 1.8rem; margin-right: 1rem; }
+
+    /* toast */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--corail-fonce);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      box-shadow: 0 16px 30px -10px black;
+      z-index: 200;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    /* mobile tweaks */
+    @media (max-width: 480px) {
+      h2 { font-size: 1.9rem; }
+      .hero-overlay { padding: 1.8rem; }
+      .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header-minimal">
+    <span class="logo">Project Seoul</span>
+    <a href="#reservation" class="btn btn-outline btn-reserve">Réserver</a>
+  </header>
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="hero-overlay fade-up visible">
+      <h1>Project Seoul</h1>
+      <div class="hero-tagline">Café coréen · élégance & authenticité</div>
+      <div class="hero-details">
+        <span><i class="fas fa-map-pin"></i> 1230 Rue Notre-Dame, Montréal</span>
+        <span><i class="fas fa-phone-alt"></i> 514-456-7890</span>
+        <span><i class="far fa-clock"></i> Mar–Dim 11h–21h</span>
+      </div>
+      <a href="#reservation" class="btn">Réserver une table</a>
+    </div>
+  </section>
+
+  <!-- 2. À PROPOS -->
+  <section class="container" id="a-propos">
+    <div class="grid-2">
+      <div class="fade-up">
+        <h2>Notre histoire</h2>
+        <p style="font-size: 1.2rem; font-weight: 300;">Seoul rencontre Montréal dans un espace où le café traditionnel coréen dialogue avec la modernité.</p>
+        <p>Chez Project Seoul, nous avons voulu créer un lieu qui célèbre la richesse des saveurs coréennes : du matcha artisanal aux bingsus légers, chaque boisson est préparée avec des ingrédients de première qualité. Notre espace épuré et chaleureux vous invite à la détente, que ce soit pour un après-midi studieux ou une rencontre entre amis.</p>
+      </div>
+      <div class="fade-up">
+        <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=800&h=700&fit=crop" alt="intérieur du café" style="width:100%; border-radius: 36px; box-shadow: var(--ombre-card);">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MENU COMPLET (selon image fournie) -->
+  <section class="container" id="menu">
+    <h2 class="fade-up">Notre carte</h2>
+    <div class="menu-grid-cats">
+      <!-- COFFEE -->
+      <div class="menu-category fade-up">
+        <h3>Coffee</h3>
+        <table class="menu-table">
+          <tr><td>Espresso (one shot)</td><td>3,49$</td></tr>
+          <tr><td>Americano hot 10oz/16oz</td><td>3,99$ / 4,49$</td></tr>
+          <tr><td>Americano iced</td><td>5,49$</td></tr>
+          <tr><td>Cortado</td><td>4,99$</td></tr>
+          <tr><td>Cappuccino</td><td>5,99$</td></tr>
+          <tr><td>Mocha 10oz/16oz</td><td>5,49$ / 5,99$</td></tr>
+          <tr><td>Latte 10oz/16oz</td><td>4,99$ / 5,49$</td></tr>
+          <tr><td>Latte iced</td><td>6,49$</td></tr>
+          <tr><td>Caramel Latte 10oz/16oz</td><td>5,49$ / 5,99$</td></tr>
+          <tr><td>Caramel Latte iced</td><td>6,49$</td></tr>
+          <tr><td>Vanilla Latte 10oz/16oz</td><td>5,49$ / 5,99$</td></tr>
+          <tr><td>Vanilla Latte iced</td><td>6,49$</td></tr>
+        </table>
+        <div class="menu-sub">Hot Chocolate disponible</div>
+      </div>
+
+      <!-- NOT COFFEE (matcha & co) -->
+      <div class="menu-category fade-up">
+        <h3>Not Coffee</h3>
+        <table class="menu-table">
+          <tr><td>Matcha Latte hot 10oz/16oz</td><td>5,49$ / 5,99$</td></tr>
+          <tr><td>Matcha Latte iced</td><td>6,99$</td></tr>
+          <tr><td>Iced Matcha Einspanner</td><td>7,49$</td></tr>
+          <tr><td>Strawberry Matcha Latte</td><td>7,49$</td></tr>
+          <tr><td>Yuzu Matcha Latte</td><td>7,49$</td></tr>
+          <tr><td>Lavender Matcha Latte</td><td>7,49$</td></tr>
+          <tr><td>5 Grain Latte (contient noix) hot 10oz/16oz</td><td>5,49$ / 5,99$</td></tr>
+          <tr><td>5 Grain Latte iced</td><td>6,49$</td></tr>
+          <tr><td>Hot Chocolate 10oz/16oz</td><td>5,49$ / 5,99$</td></tr>
+        </table>
+      </div>
+
+      <!-- SPARKLING ADE -->
+      <div class="menu-category fade-up">
+        <h3>Sparkling Ade</h3>
+        <table class="menu-table">
+          <tr><td>Berry Breeze Ade <span class="badge-small">hibiscus, citron</span></td><td>5,99$</td></tr>
+          <tr><td>Citrus Punch Ade <span class="badge-small">fruit de la passion, yuzu</span></td><td>5,99$</td></tr>
+          <tr><td>Mango Tango Crush Ade</td><td>5,99$</td></tr>
+          <tr><td>Sea Breeze Ade <span class="badge-small">blue curaçao</span></td><td>5,99$</td></tr>
+        </table>
+      </div>
+
+      <!-- EXTRA / SMOOTHIE / TEA on peut combiner ou mettre deux catégories par carte -->
+      <div class="menu-category fade-up">
+        <h3>Extra & Smoothie</h3>
+        <table class="menu-table">
+          <tr><td>Add espresso shot</td><td>1,50$</td></tr>
+          <tr><td>Substitut lait (amande/soja/avoine)</td><td>1,00$</td></tr>
+          <tr><td>Sirop supplémentaire</td><td>0,50$</td></tr>
+          <tr><td colspan="2" style="border-bottom: none; padding-top:1rem;"><strong>Smoothies 24oz</strong></td></tr>
+          <tr><td>Strawberry Smoothie</td><td>7,11$</td></tr>
+          <tr><td>Strawberry Banana</td><td>7,91$</td></tr>
+          <tr><td>Mango Smoothie</td><td>7,91$</td></tr>
+        </table>
+      </div>
+
+      <!-- TEA OSULLOC -->
+      <div class="menu-category fade-up">
+        <h3>Thé Osulloc</h3>
+        <table class="menu-table">
+          <tr><td>Samda Tangerine with orange</td><td>5,49$ / 5,99$</td></tr>
+          <tr><td>Jeju Camellia with yuja</td><td>5,49$ / 5,99$</td></tr>
+          <tr><td>Honey Pear with lemon</td><td>5,49$ / 5,99$</td></tr>
+        </table>
+      </div>
+
+      <!-- BROWN CHEESE & BINGSU -->
+      <div class="menu-category fade-up">
+        <h3>Brown Cheese · Bingsu</h3>
+        <table class="menu-table">
+          <tr><td>Vanilla ice cream + cholesterol</td><td>9,99$</td></tr>
+          <tr><td>Vanilla ice cream + strawberry</td><td>9,99$</td></tr>
+          <tr><td>Brown cheese + cholesterol</td><td>9,99$</td></tr>
+          <tr><td colspan="2" style="border-bottom: none; padding-top:0.8rem;"><strong>Bingsu</strong></td></tr>
+          <tr><td>Mild Redbean Bingsu</td><td>15,99$</td></tr>
+          <tr><td>Injeolmi Bingsu</td><td>16,99$</td></tr>
+          <tr><td>Matcha Bingsu</td><td>16,99$</td></tr>
+          <tr><td>Strawberry Bingsu</td><td>16,99$</td></tr>
+          <tr><td>Apple Mango Bingsu</td><td>18,99$</td></tr>
+          <tr><td>Biscoff Bingsu</td><td>16,99$</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GALERIE (carousel + lightbox) -->
+  <section class="container" id="galerie">
+    <h2 class="fade-up">Ambiance & moments</h2>
+    <div class="gallery fade-up">
+      <div class="gallery-item"><a href="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=1200&fit=crop" data-lightbox="project-gallery"><img src="https://github.com/SitePreview2/Ressource/blob/main/55555555555555.png?raw=true" alt="café" loading="lazy"></a></div>
+      <div class="gallery-item"><a href="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=1200&fit=crop" data-lightbox="project-gallery"><img src="https://github.com/SitePreview2/Ressource/blob/main/666666666.png?raw=true" alt="intérieur" loading="lazy"></a></div>
+      <div class="gallery-item"><a href="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1200&fit=crop" data-lightbox="project-gallery"><img src="https://github.com/SitePreview2/Ressource/blob/main/777777777.png?raw=true" alt="bingsu" loading="lazy"></a></div>
+
+    </div>
+  </section>
+
+  <!-- 5. RÉSERVATION -->
+  <section class="container" id="reservation">
+    <h2 class="fade-up">Réserver une table</h2>
+    <div class="grid-2" style="align-items: start;">
+      <div class="form-card fade-up">
+        <form id="reservationForm">
+          <div class="form-group"><input type="text" placeholder="Nom complet" required></div>
+          <div class="row-2">
+            <input type="tel" placeholder="Téléphone" required>
+            <input type="email" placeholder="Courriel" required>
+          </div>
+          <div class="row-2">
+            <input type="date" required>
+            <input type="time" required>
+          </div>
+          <div class="form-group">
+            <select required>
+              <option value="">Nombre de personnes</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option>
+            </select>
+          </div>
+          <button type="submit" class="btn" style="width:100%;">Confirmer la réservation</button>
+        </form>
+      </div>
+      <div class="fade-up" style="background: #faeff2; border-radius: 32px; padding: 2rem;">
+        <h3>Coordonnées</h3>
+        <p><i class="fas fa-map-pin" style="color:var(--corail);"></i> 1230 Rue Notre-Dame, Montréal</p>
+        <p><i class="fas fa-phone-alt" style="color:var(--corail);"></i> 514-456-7890</p>
+        <p><i class="fas fa-envelope" style="color:var(--corail);"></i> hello@projectseoul.ca</p>
+        <div style="margin-top:2rem; background:#ddd5cb; height:180px; border-radius: 28px; display: flex; align-items: center; justify-content: center; color:#5f554b;"><i class="fas fa-map"></i> Carte Google Maps</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. AVIS CLIENTS -->
+  <section class="container">
+    <h2 class="fade-up">Ils nous ont aimés</h2>
+    <div class="menu-grid-cats" style="grid-template-columns: repeat(auto-fit, minmax(250px,1fr));">
+      <div class="review-card fade-up"><div class="stars">★★★★★</div><p>“Le meilleur matcha latte en ville ! Ambiance hyper cozy.”</p><p style="margin-top:1rem;"><strong>— Sophie L.</strong></p></div>
+      <div class="review-card fade-up"><div class="stars">★★★★★</div><p>“Le bingsu aux fraises est divin, on se croirait à Séoul.”</p><p style="margin-top:1rem;"><strong>— Marc T.</strong></p></div>
+      <div class="review-card fade-up"><div class="stars">★★★★☆</div><p>“Service attentionné, pâtisseries délicates. Je recommande.”</p><p style="margin-top:1rem;"><strong>— Julie C.</strong></p></div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div><h4>Project Seoul</h4><p>1230 Rue Notre-Dame<br>Montréal, QC<br>514-456-7890</p></div>
+      <div><h4>Horaires</h4><p>Mardi – Dimanche<br>11h – 21h<br>Fermé lundi</p></div>
+      <div><h4>Suivez-nous</h4><div class="social"><i class="fab fa-instagram"></i><i class="fab fa-facebook"></i></div></div>
+      <div><h4>Liens</h4><p><a href="#a-propos">À propos</a><br><a href="#menu">Menu</a><br><a href="#reservation">Réservation</a><br>Mentions légales</p></div>
+    </div>
+    <div style="text-align:center; margin-top:3rem; font-size:0.9rem; opacity:0.7;">© 2025 Project Seoul – Design premium</div>
+  </footer>
+
+  <!-- Toast de confirmation -->
+  <div id="toast" class="toast">Réservation envoyée (simulation)</div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+  <script>
+    // Animation au scroll (fade-up)
+    const faders = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+    faders.forEach(f => observer.observe(f));
+
+    // Lightbox config
+    lightbox.option({ albumLabel: 'Image %1 / %2', fadeDuration: 300 });
+
+    // Formulaire réservation (simulation)
+    const form = document.getElementById('reservationForm');
+    const toast = document.getElementById('toast');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      toast.style.opacity = '1';
+      setTimeout(() => { toast.style.opacity = '0'; }, 2800);
+      form.reset();
+    });
+
+    // Lazy loading natif
+    if ('loading' in HTMLImageElement.prototype) {
+      const imgs = document.querySelectorAll('img[loading="lazy"]');
+      imgs.forEach(img => img.loading = 'lazy');
+    }
+  </script>
+</body>
+</html>
